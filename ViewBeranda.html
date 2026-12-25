@@ -1,0 +1,831 @@
+<section id="view-beranda" class="spa-view min-h-screen flex flex-col" hidden>
+  <!-- Sticky Top Navigation Bar -->
+  <header
+    class="sticky top-0 z-30 bg-surface-card border-b border-outline-variant"
+  >
+    <div
+      class="max-w-7xl mx-auto px-gutter-lg sm:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-lg"
+    >
+      <!-- Left: Brand Identity -->
+      <button
+        type="button"
+        data-nav="beranda"
+        class="flex items-center gap-gutter-md shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md text-left"
+      >
+        <img
+          data-orion-logo
+          alt="Logo Orion ONE Messaging"
+          class="h-10 w-auto object-contain shrink-0"
+        />
+        <span
+          class="hidden sm:block h-7 w-px bg-outline-variant shrink-0"
+          aria-hidden="true"
+        ></span>
+        <div class="hidden sm:flex flex-col">
+          <span
+            class="font-title text-card-title text-on-surface tracking-tight leading-tight"
+            >ORION</span
+          >
+          <span class="font-mono text-mono-xs text-primary"
+            >ONE Messaging CPaaS</span
+          >
+        </div>
+      </button>
+
+      <!-- Center: Live Search Bar -->
+      <form
+        role="search"
+        onsubmit="return false;"
+        class="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 lg:max-w-md relative flex items-center"
+      >
+        <svg
+          class="w-4 h-4 absolute left-4 text-on-surface-variant pointer-events-none"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="app-search-input"
+          type="search"
+          aria-label="Cari aplikasi atau modul"
+          placeholder="Cari aplikasi, modul, atau divisi..."
+          class="w-full pl-10 pr-14 py-2 rounded-full bg-surface-muted border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface-card focus:border-primary focus:ring-2 focus:ring-soft-mint-tint focus:outline-none transition-colors duration-state-change ease-state-change"
+        />
+        <span
+          class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-sm bg-surface-card border border-outline-variant font-mono text-mono-xs text-on-surface-variant absolute right-3 pointer-events-none"
+          >/</span
+        >
+      </form>
+
+      <!-- Right: CPaaS Status, Date, Profile & Logout -->
+      <div
+        class="order-2 lg:order-3 flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0"
+      >
+        <span
+          id="header-active-badge"
+          class="hidden sm:inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-soft-mint-tint text-on-primary-container font-label text-label-md whitespace-nowrap"
+        >
+          <span
+            class="w-2 h-2 rounded-full bg-fresh-leaf-green shrink-0"
+            aria-hidden="true"
+          ></span>
+          <span id="header-active-count">Gateway Aktif &bull; 99.98%</span>
+        </span>
+
+        <div
+          class="hidden md:inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface-muted border border-outline-variant text-on-surface-variant font-mono text-mono-xs tabular-nums whitespace-nowrap"
+        >
+          <svg
+            class="w-3.5 h-3.5 text-primary shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span id="current-date-id">--/--/----</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm pl-gutter-xs">
+          <button
+            type="button"
+            data-nav="profil"
+            title="Pengaturan Profil &amp; Preferensi"
+            aria-label="Pengaturan Profil Pengguna"
+            class="inline-flex items-center gap-2 pl-1 pr-1 sm:pr-2.5 py-1 rounded-full bg-surface-card border border-outline-variant hover:border-primary hover:bg-soft-mint-tint transition-colors duration-state-change shrink-0"
+          >
+            <span
+              id="header-avatar-initials"
+              class="w-7 h-7 rounded-full bg-soft-mint-tint border border-outline-variant text-on-primary-container font-label text-label-md flex items-center justify-center"
+              >ON</span
+            >
+            <span
+              id="header-user-name"
+              class="hidden xl:inline text-label-md font-label text-on-surface max-w-[110px] truncate"
+              >Pengguna</span
+            >
+          </button>
+
+          <button
+            type="button"
+            id="btn-header-logout"
+            aria-label="Keluar dari workspace"
+            title="Keluar"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-card text-on-surface-variant hover:border-error/40 hover:text-error hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change"
+          >
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Content -->
+  <main
+    class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg sm:px-page-margin py-section flex flex-col gap-section"
+  >
+    <!-- CPaaS Command Hero + Ecosystem Telemetry Bento Split -->
+    <section
+      aria-label="Sambutan dan Ringkasan Ekosistem CPaaS"
+      class="grid grid-cols-1 lg:grid-cols-12 gap-card-gap items-stretch"
+    >
+      <!-- Left: Corporate CPaaS Welcome Banner (8 cols) -->
+      <div
+        class="lg:col-span-8 relative overflow-hidden rounded-lg bg-gradient-to-br from-dark-forest-green via-dark-forest-green to-primary p-card-pad sm:p-8 text-on-primary flex flex-col justify-between gap-card-pad"
+      >
+        <!-- CPaaS Routing Mesh SVG -->
+        <svg
+          class="absolute right-0 top-0 h-full w-2/3 text-on-primary opacity-10 pointer-events-none"
+          viewBox="0 0 440 260"
+          fill="none"
+          preserveAspectRatio="xMaxYMid slice"
+          aria-hidden="true"
+        >
+          <circle cx="340" cy="52" r="4" fill="currentColor"></circle>
+          <circle cx="250" cy="112" r="3.5" fill="currentColor"></circle>
+          <circle cx="385" cy="156" r="4.5" fill="currentColor"></circle>
+          <circle cx="285" cy="208" r="3.5" fill="currentColor"></circle>
+          <circle cx="170" cy="48" r="2.5" fill="currentColor"></circle>
+          <circle cx="145" cy="176" r="2.5" fill="currentColor"></circle>
+          <path
+            d="M170 48 L340 52 L250 112 L385 156 L285 208 L145 176 L250 112"
+            stroke="currentColor"
+            stroke-width="1.25"
+          ></path>
+          <path
+            d="M340 52 L385 156 M170 48 L250 112 M250 112 L285 208"
+            stroke="currentColor"
+            stroke-width="0.9"
+            stroke-dasharray="4 4"
+          ></path>
+          <rect
+            x="322"
+            y="34"
+            width="36"
+            height="36"
+            rx="8"
+            stroke="currentColor"
+            stroke-width="0.9"
+          ></rect>
+          <rect
+            x="367"
+            y="138"
+            width="36"
+            height="36"
+            rx="8"
+            stroke="currentColor"
+            stroke-width="0.9"
+          ></rect>
+        </svg>
+
+        <div class="relative z-10 flex flex-col gap-gutter-md max-w-2xl">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-on-primary/15 border border-on-primary/20 font-mono text-mono-xs text-soft-mint-tint"
+            >
+              <span
+                class="w-1.5 h-1.5 rounded-full bg-fresh-leaf-green shrink-0"
+                aria-hidden="true"
+              ></span>
+              ONE MESSAGING &bull; CPAAS WORKSPACE
+            </span>
+          </div>
+          <h1 class="font-title text-hero-title text-on-primary text-balance">
+            Orion Digital Apps Portal
+          </h1>
+          <p class="font-body text-body-md text-soft-mint-tint text-pretty">
+            Selamat datang,
+            <span id="hero-user-name" class="font-semibold text-on-primary"
+              >Rekan Orion</span
+            >. Akses cepat seluruh aplikasi komersial, operasional, keuangan,
+            dan HR PT. Orion Neoteknologi Ekosistem.
+          </p>
+        </div>
+
+        <div
+          class="relative z-10 flex flex-wrap items-center gap-gutter-sm pt-gutter-xs"
+        >
+          <span
+            class="px-2.5 py-1 rounded-sm bg-dark-forest-green/70 border border-on-primary/20 font-mono text-mono-xs text-soft-mint-tint"
+            >SMS Gateway</span
+          >
+          <span
+            class="px-2.5 py-1 rounded-sm bg-dark-forest-green/70 border border-on-primary/20 font-mono text-mono-xs text-soft-mint-tint"
+            >WhatsApp Business API</span
+          >
+          <span
+            class="px-2.5 py-1 rounded-sm bg-dark-forest-green/70 border border-on-primary/20 font-mono text-mono-xs text-soft-mint-tint"
+            >Enterprise SSO</span
+          >
+        </div>
+      </div>
+
+      <!-- Right: Crisp Telemetry Bento Card (4 cols) -->
+      <aside
+        aria-label="Telemetri Portal"
+        class="lg:col-span-4 bg-surface-card border border-outline-variant rounded-lg p-card-pad flex flex-col justify-between gap-gutter-lg"
+      >
+        <div
+          class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md"
+        >
+          <h2 class="font-section text-section-heading text-on-surface">
+            Ringkasan Ekosistem
+          </h2>
+          <span
+            class="font-mono text-mono-xs text-on-primary-container bg-soft-mint-tint px-2 py-0.5 rounded-sm"
+            >LIVE</span
+          >
+        </div>
+
+        <div class="flex flex-col divide-y divide-outline-variant">
+          <div
+            class="py-gutter-sm flex items-center justify-between gap-gutter-md"
+          >
+            <div class="flex items-center gap-gutter-sm">
+              <span
+                class="font-mono text-mono-xs text-on-surface-variant bg-surface-muted border border-outline-variant px-1.5 py-0.5 rounded-sm"
+                >SYS</span
+              >
+              <span class="font-body text-body-sm text-on-surface"
+                >Total Aplikasi Internal</span
+              >
+            </div>
+            <span
+              id="kpi-total-apps"
+              class="font-label text-label-lg text-on-surface tabular-nums"
+              >0 Aktif</span
+            >
+          </div>
+
+          <div
+            class="py-gutter-sm flex items-center justify-between gap-gutter-md"
+          >
+            <div class="flex items-center gap-gutter-sm">
+              <span
+                class="font-mono text-mono-xs text-on-surface-variant bg-surface-muted border border-outline-variant px-1.5 py-0.5 rounded-sm"
+                >DIV</span
+              >
+              <span class="font-body text-body-sm text-on-surface"
+                >Unit Bisnis Terhubung</span
+              >
+            </div>
+            <span
+              id="kpi-total-cats"
+              class="font-label text-label-lg text-on-surface tabular-nums"
+              >0 Divisi</span
+            >
+          </div>
+
+          <div
+            class="py-gutter-sm flex items-center justify-between gap-gutter-md"
+          >
+            <div class="flex items-center gap-gutter-sm">
+              <span
+                class="font-mono text-mono-xs text-on-surface-variant bg-surface-muted border border-outline-variant px-1.5 py-0.5 rounded-sm"
+                >PIN</span
+              >
+              <span class="font-body text-body-sm text-on-surface"
+                >Aplikasi Disematkan</span
+              >
+            </div>
+            <span
+              id="kpi-total-pinned"
+              class="font-label text-label-lg text-on-surface tabular-nums"
+              >0 Favorit</span
+            >
+          </div>
+
+          <div
+            class="py-gutter-sm flex items-center justify-between gap-gutter-md"
+          >
+            <div class="flex items-center gap-gutter-sm">
+              <span
+                class="font-mono text-mono-xs text-on-surface-variant bg-surface-muted border border-outline-variant px-1.5 py-0.5 rounded-sm"
+                >API</span
+              >
+              <span class="font-body text-body-sm text-on-surface"
+                >Status Portal &amp; SSO</span
+              >
+            </div>
+            <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-soft-mint-tint text-on-primary-container font-badge text-badge-sm"
+            >
+              <span
+                class="w-1.5 h-1.5 rounded-full bg-fresh-leaf-green shrink-0"
+                aria-hidden="true"
+              ></span>
+              Operasional
+            </span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Filter & Controls Bar -->
+    <section
+      aria-label="Filter dan Tampilan Aplikasi"
+      class="bg-surface-card border border-outline-variant rounded-lg p-gutter-md sm:px-gutter-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md"
+    >
+      <!-- Left: Dynamic Interactive Category Filter Pills -->
+      <div
+        id="category-filter-pills"
+        class="flex items-center gap-gutter-sm overflow-x-auto pb-1 lg:pb-0 custom-scrollbar"
+        role="tablist"
+        aria-label="Kategori Divisi"
+      ></div>
+
+      <!-- Right: Visible Count, Refresh, Grid/List Toggle & Add Link -->
+      <div
+        class="flex flex-wrap items-center justify-between lg:justify-end gap-gutter-md shrink-0"
+      >
+        <span
+          id="apps-visible-count"
+          class="font-body text-body-sm text-on-surface-variant tabular-nums"
+          >Menampilkan 0 aplikasi</span
+        >
+
+        <button
+          type="button"
+          id="btn-refresh-apps"
+          title="Muat ulang daftar aplikasi"
+          aria-label="Muat ulang daftar aplikasi"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-md border border-outline-variant bg-surface-muted text-on-surface-variant hover:text-primary hover:border-primary hover:bg-soft-mint-tint transition-colors duration-state-change"
+        >
+          <svg
+            class="w-4 h-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+            <path d="M21 3v5h-5"></path>
+          </svg>
+        </button>
+
+        <div
+          class="inline-flex items-center rounded-md bg-surface-muted border border-outline-variant p-0.5 gap-gutter-xs"
+          role="group"
+          aria-label="Mode tampilan"
+        >
+          <button
+            id="btn-view-grid"
+            type="button"
+            aria-label="Tampilan Grid"
+            title="Tampilan Grid"
+            aria-pressed="true"
+            class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-primary text-on-primary transition-colors duration-state-change ease-state-change"
+          >
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+          </button>
+          <button
+            id="btn-view-list"
+            type="button"
+            aria-label="Tampilan Daftar"
+            title="Tampilan Daftar"
+            aria-pressed="false"
+            class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface-muted text-on-surface-variant hover:text-primary hover:bg-soft-mint-tint transition-colors duration-state-change ease-state-change"
+          >
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <button
+          id="open-add-app-btn"
+          type="button"
+          class="inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change whitespace-nowrap"
+        >
+          <svg
+            class="w-4 h-4 shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span class="font-label text-label-md">Tambah Link</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Pinned Applications Section -->
+    <section
+      id="pinned-section"
+      class="flex flex-col gap-gutter-md"
+      hidden
+      aria-label="Aplikasi Disematkan"
+    >
+      <div class="flex items-center gap-gutter-sm">
+        <svg
+          class="w-4 h-4 text-primary fill-primary shrink-0"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+          ></polygon>
+        </svg>
+        <h2 class="font-section text-section-heading text-on-surface">
+          Aplikasi Disematkan
+        </h2>
+      </div>
+      <div
+        id="pinned-apps-container"
+        class="app-cards-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-card-gap items-stretch"
+      ></div>
+    </section>
+
+    <!-- All Applications Bento Grid -->
+    <section
+      id="all-apps-section"
+      class="flex flex-col gap-gutter-md"
+      aria-label="Daftar Aplikasi Internal"
+    >
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2
+          id="apps-section-heading"
+          class="font-section text-section-heading text-on-surface"
+        >
+          Semua Aplikasi
+        </h2>
+      </div>
+      <div
+        id="apps-grid-container"
+        class="app-cards-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-card-gap items-stretch"
+      ></div>
+
+      <!-- Empty Search State -->
+      <div
+        id="apps-empty-state"
+        hidden
+        class="bg-surface-card border border-outline-variant rounded-lg p-card-pad text-center flex flex-col items-center gap-gutter-md mt-gutter-sm"
+      >
+        <div
+          class="w-12 h-12 rounded-full bg-soft-mint-tint flex items-center justify-center text-primary"
+        >
+          <svg
+            class="w-6 h-6"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <div class="flex flex-col gap-gutter-xs max-w-md">
+          <h3 class="font-section text-section-heading text-on-surface">
+            Aplikasi tidak ditemukan
+          </h3>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+            Tidak ada aplikasi yang sesuai dengan kata kunci atau kategori
+            divisi yang dipilih.
+          </p>
+        </div>
+        <button
+          id="btn-reset-filters"
+          type="button"
+          class="px-gutter-lg py-2 rounded-md bg-soft-mint-tint text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-md transition-colors duration-state-change"
+        >
+          Tampilkan Semua Aplikasi
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Corporate Footer -->
+  <footer class="border-t border-outline-variant bg-surface mt-auto">
+    <div
+      class="max-w-7xl mx-auto px-gutter-lg sm:px-page-margin py-card-pad flex flex-col sm:flex-row items-center justify-between gap-gutter-md"
+    >
+      <p
+        class="font-body text-body-sm text-on-surface-variant text-center sm:text-left"
+      >
+        &copy; 2026 PT. Orion Neoteknologi Ekosistem &mdash; Internal Use Only
+      </p>
+      <span
+        class="inline-flex items-center px-3 py-1 rounded-full bg-surface-card border border-outline-variant text-on-surface-variant font-badge text-badge-sm whitespace-nowrap"
+      >
+        ONE Messaging Workspace &bull; Versi Portal 1.0
+      </span>
+    </div>
+  </footer>
+
+  <!-- Modal Tambah Link Aplikasi (sesuai home.html, terhubung ke apiAddApp) -->
+  <div
+    id="add-app-modal"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="add-app-modal-title"
+    class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-on-surface/50 backdrop-blur-[1px]"
+  >
+    <div
+      class="w-full max-w-md bg-surface-card border border-outline-variant rounded-lg p-card-pad shadow-xl flex flex-col gap-gutter-lg max-h-[92vh] overflow-y-auto custom-scrollbar"
+    >
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2
+            id="add-app-modal-title"
+            class="font-section text-section-heading text-on-surface"
+          >
+            Tambah Link Aplikasi
+          </h2>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Tambahkan pintasan aplikasi internal atau eksternal ke portal.
+          </p>
+        </div>
+        <button
+          id="close-add-app-btn"
+          type="button"
+          aria-label="Tutup modal"
+          class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:text-primary hover:bg-soft-mint-tint transition-colors duration-state-change"
+        >
+          <svg
+            class="w-4 h-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-add-link" class="flex flex-col gap-gutter-md" novalidate>
+        <div class="flex flex-col gap-gutter-xs">
+          <label
+            for="add-title"
+            class="font-label text-label-md text-on-surface"
+            >Nama Aplikasi</label
+          >
+          <input
+            id="add-title"
+            name="title"
+            type="text"
+            required
+            minlength="2"
+            maxlength="80"
+            placeholder="Contoh: Monitoring NOC"
+            class="w-full px-3.5 py-2 rounded-md bg-surface-card border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-soft-mint-tint focus:outline-none transition-colors duration-state-change ease-state-change"
+          />
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label
+            for="add-category"
+            class="font-label text-label-md text-on-surface"
+            >Kategori Divisi</label
+          >
+          <select
+            id="add-category"
+            name="category"
+            class="w-full px-3.5 py-2 rounded-md bg-surface-card border border-outline-variant font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-soft-mint-tint focus:outline-none transition-colors duration-state-change ease-state-change disabled:bg-surface-muted disabled:text-on-surface-variant disabled:cursor-not-allowed"
+          >
+            <option value="Sales & Marketing">Sales &amp; Marketing</option>
+            <option value="Operasional & Legal">Operasional &amp; Legal</option>
+            <option value="Finance & FAT">Finance &amp; FAT</option>
+            <option value="HR & Payroll">HR &amp; Payroll</option>
+            <option value="BOD & Manajemen">BOD &amp; Manajemen</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="add-url" class="font-label text-label-md text-on-surface"
+            >URL Aplikasi</label
+          >
+          <input
+            id="add-url"
+            name="url"
+            type="url"
+            required
+            placeholder="https://app.orion.co.id"
+            class="w-full px-3.5 py-2 rounded-md bg-surface-card border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-soft-mint-tint focus:outline-none transition-colors duration-state-change ease-state-change"
+          />
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface"
+            >Ikon Pintasan</span
+          >
+          <input type="hidden" id="add-icon-value" value="link" />
+          <div class="grid grid-cols-5 gap-2">
+            <button
+              type="button"
+              data-icon-pick="link"
+              class="icon-pick-btn flex flex-col items-center justify-center gap-1 p-2 rounded-md border border-primary bg-soft-mint-tint text-primary text-[11px] font-medium transition-colors"
+              title="Link"
+            >
+              <svg
+                class="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
+                />
+                <path
+                  d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              data-icon-pick="globe"
+              class="icon-pick-btn flex flex-col items-center justify-center gap-1 p-2 rounded-md border border-outline-variant bg-surface-card text-on-surface-variant text-[11px] font-medium transition-colors"
+              title="Web"
+            >
+              <svg
+                class="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M2 12h20" />
+                <path
+                  d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              data-icon-pick="chart"
+              class="icon-pick-btn flex flex-col items-center justify-center gap-1 p-2 rounded-md border border-outline-variant bg-surface-card text-on-surface-variant text-[11px] font-medium transition-colors"
+              title="Chart"
+            >
+              <svg
+                class="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="12" x2="12" y1="20" y2="10" />
+                <line x1="18" x2="18" y1="20" y2="4" />
+                <line x1="6" x2="6" y1="20" y2="16" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              data-icon-pick="shield"
+              class="icon-pick-btn flex flex-col items-center justify-center gap-1 p-2 rounded-md border border-outline-variant bg-surface-card text-on-surface-variant text-[11px] font-medium transition-colors"
+              title="Keamanan"
+            >
+              <svg
+                class="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              data-icon-pick="folder"
+              class="icon-pick-btn flex flex-col items-center justify-center gap-1 p-2 rounded-md border border-outline-variant bg-surface-card text-on-surface-variant text-[11px] font-medium transition-colors"
+              title="Arsip"
+            >
+              <svg
+                class="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="add-desc" class="font-label text-label-md text-on-surface"
+            >Deskripsi Singkat</label
+          >
+          <textarea
+            id="add-desc"
+            name="description"
+            rows="2"
+            maxlength="220"
+            required
+            placeholder="Jelaskan fungsi utama aplikasi secara singkat..."
+            class="w-full px-3.5 py-2 rounded-md bg-surface-card border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-soft-mint-tint focus:outline-none transition-colors duration-state-change ease-state-change"
+          ></textarea>
+        </div>
+
+        <label
+          class="flex items-center gap-2 text-body-sm text-on-surface-variant cursor-pointer select-none"
+        >
+          <input
+            id="add-newtab"
+            type="checkbox"
+            checked
+            class="rounded border-outline-variant text-primary focus:ring-primary/30"
+          />
+          <span>Buka aplikasi di tab browser baru</span>
+        </label>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button
+            id="cancel-add-app-btn"
+            type="button"
+            class="px-gutter-lg py-2 rounded-md bg-surface-card border border-outline-variant text-on-surface hover:border-primary hover:bg-soft-mint-tint font-label text-label-md transition-colors duration-state-change"
+          >
+            Batal
+          </button>
+          <button
+            id="btn-add-link-submit"
+            type="submit"
+            class="inline-flex items-center justify-center gap-2 px-gutter-lg py-2 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change disabled:opacity-60"
+          >
+            <span>Simpan Aplikasi</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

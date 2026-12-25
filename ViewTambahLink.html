@@ -1,0 +1,453 @@
+<section
+  id="view-tambah-link"
+  class="spa-view min-h-screen flex flex-col justify-between bg-surface text-on-surface font-body"
+  hidden
+>
+  <!-- Contextual Top Header (CPaaS Task Flow) -->
+  <header
+    class="sticky top-0 z-30 bg-surface-card/95 backdrop-blur-sm border-b border-outline-variant"
+  >
+    <div
+      class="max-w-7xl mx-auto px-gutter-lg sm:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg"
+    >
+      <button
+        type="button"
+        data-nav="beranda"
+        class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-md border border-outline-variant bg-surface-card text-on-surface hover:border-primary hover:text-primary hover:bg-soft-mint-tint transition-colors duration-state-change ease-state-change"
+      >
+        <svg
+          class="w-4 h-4 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span class="font-label text-label-md">Kembali ke Portal</span>
+      </button>
+
+      <div class="flex items-center gap-gutter-sm">
+        <img
+          data-orion-logo
+          alt="Logo Orion ONE Messaging"
+          class="h-9 w-auto object-contain shrink-0"
+        />
+        <span
+          class="hidden sm:block h-6 w-px bg-outline-variant shrink-0"
+          aria-hidden="true"
+        ></span>
+        <div class="hidden sm:flex flex-col">
+          <span
+            class="font-title text-card-title text-on-surface tracking-tight leading-none"
+            >ORION</span
+          >
+          <span class="font-mono text-mono-xs text-primary leading-tight"
+            >ONE Messaging CPaaS</span
+          >
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Centered Split CPaaS Form Container -->
+  <main
+    class="flex-1 flex items-center justify-center px-gutter-lg sm:px-page-margin py-section"
+  >
+    <div
+      aria-label="Formulir Tambah Link Aplikasi CPaaS"
+      class="w-full max-w-4xl bg-surface-card border border-outline-variant rounded-lg overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12"
+    >
+      <!-- Left: CPaaS Module Registry Panel -->
+      <aside
+        class="lg:col-span-5 relative overflow-hidden bg-gradient-to-br from-dark-forest-green via-dark-forest-green to-primary p-card-pad sm:p-8 text-on-primary flex flex-col justify-between gap-card-pad"
+      >
+        <!-- CPaaS Routing Mesh SVG -->
+        <svg
+          class="absolute right-0 bottom-0 h-64 w-64 text-on-primary opacity-10 pointer-events-none"
+          viewBox="0 0 260 260"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle cx="190" cy="60" r="4" fill="currentColor"></circle>
+          <circle cx="100" cy="120" r="3.5" fill="currentColor"></circle>
+          <circle cx="215" cy="165" r="4.5" fill="currentColor"></circle>
+          <circle cx="130" cy="215" r="3.5" fill="currentColor"></circle>
+          <path
+            d="M40 70 L190 60 L100 120 L215 165 L130 215 L50 180 L100 120"
+            stroke="currentColor"
+            stroke-width="1.2"
+          ></path>
+          <rect
+            x="172"
+            y="42"
+            width="36"
+            height="36"
+            rx="8"
+            stroke="currentColor"
+            stroke-width="0.9"
+          ></rect>
+          <rect
+            x="197"
+            y="147"
+            width="36"
+            height="36"
+            rx="8"
+            stroke="currentColor"
+            stroke-width="0.9"
+          ></rect>
+        </svg>
+
+        <div class="relative z-10 flex flex-col gap-gutter-md">
+          <span
+            class="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-on-primary/15 border border-on-primary/20 font-mono text-mono-xs text-soft-mint-tint"
+          >
+            <span
+              class="w-1.5 h-1.5 rounded-full bg-fresh-leaf-green shrink-0"
+              aria-hidden="true"
+            ></span>
+            ONE MESSAGING &bull; CPAAS
+          </span>
+          <h2 class="font-title text-hero-title text-on-primary text-balance">
+            Registrasi Modul Workspace
+          </h2>
+          <p class="font-body text-body-sm text-soft-mint-tint text-pretty">
+            Tambahkan tautan aplikasi internal atau layanan operasional baru ke
+            direktori terpusat Orion Digital Apps.
+          </p>
+        </div>
+
+        <div
+          class="relative z-10 flex flex-col gap-gutter-sm pt-gutter-md border-t border-on-primary/20"
+        >
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-mono-xs text-soft-mint-tint"
+              >DIREKTORI</span
+            >
+            <span class="font-mono text-mono-xs text-on-primary tabular-nums"
+              >11 Modul Terdaftar</span
+            >
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-mono-xs text-soft-mint-tint"
+              >VISIBILITAS</span
+            >
+            <span class="font-mono text-mono-xs text-on-primary"
+              >Sesuai Kategori Divisi</span
+            >
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-mono-xs text-soft-mint-tint"
+              >OTENTIKASI</span
+            >
+            <span class="font-mono text-mono-xs text-on-primary"
+              >Sesi Terenkripsi &bull; TLS 1.3</span
+            >
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right: Add Link Form -->
+      <div class="lg:col-span-7 p-card-pad sm:p-8 flex flex-col gap-card-pad">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-xs text-primary"
+            >WORKSPACE // TAMBAH LINK</span
+          >
+          <h1 class="font-title text-hero-title text-on-surface text-balance">
+            Tambah Link Aplikasi
+          </h1>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+            Tambahkan pintasan aplikasi internal atau layanan eksternal baru ke
+            beranda Orion Digital Apps.
+          </p>
+        </div>
+
+        <form
+          id="form-add-link"
+          class="flex flex-col gap-gutter-lg"
+          autocomplete="off"
+          novalidate
+        >
+          <!-- Nama Aplikasi & Kategori Divisi -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <label
+                for="add-title"
+                class="font-label text-label-md text-on-surface"
+              >
+                Nama Aplikasi
+              </label>
+              <input
+                id="add-title"
+                name="title"
+                type="text"
+                required
+                minlength="2"
+                maxlength="80"
+                autocomplete="off"
+                placeholder="Contoh: Monitoring NOC"
+                class="w-full px-3.5 py-2.5 rounded-md bg-surface-muted border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface-card focus:border-primary focus:ring-2 focus:ring-soft-mint-tint focus:outline-none transition-colors duration-state-change ease-state-change"
+              />
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label
+                for="add-category"
+                class="font-label text-label-md text-on-surface"
+              >
+                Kategori Divisi
+              </label>
+              <select
+                id="add-category"
+                name="category"
+                class="w-full px-3.5 py-2.5 rounded-md bg-surface-muted border border-outline-variant font-body text-body-md text-on-surface focus:bg-surface-card focus:border-primary focus:ring-2 focus:ring-soft-mint-tint focus:outline-none transition-colors duration-state-change ease-state-change disabled:bg-surface-muted disabled:text-on-surface-variant disabled:cursor-not-allowed"
+              >
+                <option value="Sales & Marketing">Sales &amp; Marketing</option>
+                <option value="Operasional & Legal">
+                  Operasional &amp; Legal
+                </option>
+                <option value="Finance & FAT">Finance &amp; FAT</option>
+                <option value="HR & Payroll">HR &amp; Payroll</option>
+                <option value="BOD & Manajemen">BOD &amp; Manajemen</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- URL Aplikasi -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label
+              for="add-url"
+              class="font-label text-label-md text-on-surface"
+            >
+              URL Aplikasi
+            </label>
+            <input
+              id="add-url"
+              name="url"
+              type="url"
+              required
+              autocomplete="off"
+              placeholder="https://app.orion.co.id"
+              class="w-full px-3.5 py-2.5 rounded-md bg-surface-muted border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface-card focus:border-primary focus:ring-2 focus:ring-soft-mint-tint focus:outline-none transition-colors duration-state-change ease-state-change"
+            />
+          </div>
+
+          <!-- Ikon Aplikasi Picker -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface">
+              Pilih Ikon Kartu
+            </span>
+            <input type="hidden" id="add-icon-value" value="link" />
+            <div
+              id="icon-picker"
+              class="flex flex-wrap items-center gap-gutter-sm"
+              role="radiogroup"
+              aria-label="Pilihan Ikon Aplikasi"
+            >
+              <button
+                type="button"
+                data-icon-pick="link"
+                aria-checked="true"
+                role="radio"
+                aria-label="Ikon Tautan"
+                title="Link"
+                class="icon-pick-btn w-11 h-11 rounded-md bg-soft-mint-tint border-2 border-primary text-primary flex items-center justify-center transition-colors duration-state-change"
+              >
+                <svg
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
+                  ></path>
+                  <path
+                    d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+                  ></path>
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-icon-pick="globe"
+                aria-checked="false"
+                role="radio"
+                aria-label="Ikon Portal Web"
+                title="Portal Web"
+                class="icon-pick-btn w-11 h-11 rounded-md bg-surface-muted border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary hover:bg-soft-mint-tint flex items-center justify-center transition-colors duration-state-change"
+              >
+                <svg
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path
+                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                  ></path>
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-icon-pick="chart"
+                aria-checked="false"
+                role="radio"
+                aria-label="Ikon Analitik"
+                title="Analitik"
+                class="icon-pick-btn w-11 h-11 rounded-md bg-surface-muted border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary hover:bg-soft-mint-tint flex items-center justify-center transition-colors duration-state-change"
+              >
+                <svg
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-icon-pick="shield"
+                aria-checked="false"
+                role="radio"
+                aria-label="Ikon Keamanan"
+                title="Keamanan"
+                class="icon-pick-btn w-11 h-11 rounded-md bg-surface-muted border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary hover:bg-soft-mint-tint flex items-center justify-center transition-colors duration-state-change"
+              >
+                <svg
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-icon-pick="folder"
+                aria-checked="false"
+                role="radio"
+                aria-label="Ikon Dokumen"
+                title="Arsip & Dokumen"
+                class="icon-pick-btn w-11 h-11 rounded-md bg-surface-muted border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary hover:bg-soft-mint-tint flex items-center justify-center transition-colors duration-state-change"
+              >
+                <svg
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Deskripsi Singkat -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label
+              for="add-desc"
+              class="font-label text-label-md text-on-surface"
+            >
+              Deskripsi Singkat
+            </label>
+            <textarea
+              id="add-desc"
+              name="description"
+              rows="3"
+              maxlength="220"
+              required
+              placeholder="Jelaskan fungsi utama aplikasi secara singkat..."
+              class="w-full px-3.5 py-2.5 rounded-md bg-surface-muted border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface-card focus:border-primary focus:ring-2 focus:ring-soft-mint-tint focus:outline-none transition-colors duration-state-change ease-state-change"
+            ></textarea>
+          </div>
+
+          <!-- Opsi Tampilan -->
+          <label
+            class="flex items-center gap-gutter-sm cursor-pointer select-none"
+          >
+            <input
+              id="add-newtab"
+              type="checkbox"
+              name="open_new_tab"
+              checked
+              class="w-4 h-4 rounded-sm border-outline-variant text-primary focus:ring-primary"
+            />
+            <span class="font-body text-body-sm text-on-surface-variant">
+              Buka aplikasi di tab browser baru saat diklik
+            </span>
+          </label>
+
+          <!-- Actions -->
+          <div
+            class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-gutter-sm pt-gutter-xs"
+          >
+            <button
+              type="button"
+              data-nav="beranda"
+              class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-md border border-outline-variant bg-surface-card text-on-surface hover:border-primary hover:bg-soft-mint-tint font-label text-label-lg transition-colors duration-state-change"
+            >
+              Batal
+            </button>
+            <button
+              id="btn-add-link-submit"
+              type="submit"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change disabled:opacity-60"
+            >
+              <span>Simpan Aplikasi</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Clean Corporate Footer -->
+  <footer class="border-t border-outline-variant bg-surface">
+    <div
+      class="max-w-7xl mx-auto px-gutter-lg sm:px-page-margin py-card-pad flex flex-col sm:flex-row items-center justify-between gap-gutter-md"
+    >
+      <p
+        class="font-body text-body-sm text-on-surface-variant text-center sm:text-left"
+      >
+        &copy; 2026 PT. Orion Neoteknologi Ekosistem &mdash; Internal Use Only
+      </p>
+      <span
+        class="inline-flex items-center px-3 py-1 rounded-full bg-surface-card border border-outline-variant text-on-surface-variant font-badge text-badge-sm whitespace-nowrap"
+      >
+        ONE Messaging Workspace &bull; Versi Portal 1.0
+      </span>
+    </div>
+  </footer>
+</section>

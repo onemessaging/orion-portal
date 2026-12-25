@@ -1,0 +1,605 @@
+<section
+  id="view-profil"
+  class="spa-view min-h-screen flex flex-col justify-between"
+  hidden
+>
+  <!-- Contextual Top Header (CPaaS Task Flow) -->
+  <header
+    class="sticky top-0 z-30 bg-surface-card/95 backdrop-blur-sm border-b border-outline-variant"
+  >
+    <div
+      class="max-w-7xl mx-auto px-gutter-lg sm:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg"
+    >
+      <button
+        type="button"
+        data-nav="beranda"
+        class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-md border border-outline-variant bg-surface-card text-on-surface hover:border-primary hover:text-primary hover:bg-soft-mint-tint transition-colors duration-state-change ease-state-change"
+      >
+        <svg
+          class="w-4 h-4 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span class="font-label text-label-md">Kembali ke Portal</span>
+      </button>
+
+      <div class="flex items-center gap-gutter-sm">
+        <img
+          data-orion-logo
+          alt="Logo Orion ONE Messaging"
+          class="h-9 w-auto object-contain shrink-0"
+        />
+        <span
+          class="hidden sm:block h-6 w-px bg-outline-variant shrink-0"
+          aria-hidden="true"
+        ></span>
+        <div class="hidden sm:flex flex-col">
+          <span
+            class="font-title text-card-title text-on-surface tracking-tight leading-none"
+            >ORION</span
+          >
+          <span class="font-mono text-mono-xs text-primary leading-tight"
+            >ONE Messaging CPaaS</span
+          >
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Settings Content -->
+  <main
+    class="flex-1 w-full max-w-3xl mx-auto px-gutter-lg sm:px-page-margin py-section flex flex-col gap-card-pad"
+  >
+    <!-- Page Title -->
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="font-mono text-mono-xs text-primary"
+        >WORKSPACE // PENGATURAN AKUN</span
+      >
+      <h1 class="font-title text-hero-title text-on-surface text-balance">
+        Pengaturan Profil &amp; Preferensi
+      </h1>
+      <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+        Kelola identitas akun internal, preferensi tampilan portal, dan keamanan
+        sesi Anda di ONE Messaging Workspace.
+      </p>
+    </div>
+
+    <!-- CPaaS Identity Summary Banner -->
+    <div
+      aria-label="Ringkasan Identitas Pengguna"
+      class="relative overflow-hidden rounded-lg bg-gradient-to-br from-dark-forest-green via-dark-forest-green to-primary p-card-pad text-on-primary shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg"
+    >
+      <!-- Subtle CPaaS Mesh SVG -->
+      <svg
+        class="absolute right-0 bottom-0 h-40 w-40 text-on-primary opacity-10 pointer-events-none"
+        viewBox="0 0 200 200"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="150" cy="45" r="3.5" fill="currentColor"></circle>
+        <circle cx="85" cy="95" r="3" fill="currentColor"></circle>
+        <circle cx="165" cy="145" r="4" fill="currentColor"></circle>
+        <path
+          d="M25 60 L150 45 L85 95 L165 145 L95 175"
+          stroke="currentColor"
+          stroke-width="1.2"
+        ></path>
+      </svg>
+
+      <div class="relative z-10 flex items-center gap-gutter-lg min-w-0">
+        <div
+          id="profile-avatar-circle"
+          class="w-16 h-16 rounded-full bg-on-primary/15 border border-on-primary/25 flex items-center justify-center text-on-primary font-section text-section-heading shrink-0"
+        >
+          ON
+        </div>
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h2
+              id="profile-display-name"
+              class="font-section text-section-heading text-on-primary truncate"
+            >
+              Pengguna Orion
+            </h2>
+            <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-on-primary/15 border border-on-primary/20 text-soft-mint-tint font-badge text-badge-sm whitespace-nowrap"
+            >
+              <span
+                class="w-1.5 h-1.5 rounded-full bg-fresh-leaf-green shrink-0"
+                aria-hidden="true"
+              ></span>
+              Akun Aktif
+            </span>
+          </div>
+          <div
+            class="flex flex-wrap items-center gap-x-2 gap-y-1 font-body text-body-sm text-soft-mint-tint"
+          >
+            <span id="profile-display-division">-</span>
+            <span aria-hidden="true">&bull;</span>
+            <span id="profile-display-email" class="truncate">-</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="relative z-10 flex flex-row sm:flex-col items-start sm:items-end gap-gutter-xs shrink-0"
+      >
+        <span
+          id="profile-display-id"
+          class="font-mono text-mono-xs text-on-primary bg-on-primary/15 border border-on-primary/20 px-3 py-1 rounded-full whitespace-nowrap tabular-nums"
+        >
+          ID: -
+        </span>
+        <span
+          class="font-mono text-mono-xs text-soft-mint-tint whitespace-nowrap"
+        >
+          Sesi Terenkripsi &bull; TLS 1.3
+        </span>
+      </div>
+    </div>
+
+    <!-- Form 1: Profile & Preferences (terhubung ke JS.html & apiUpdateProfile) -->
+    <form id="form-profile" class="flex flex-col gap-card-pad" novalidate>
+      <!-- Section 1: Informasi Profil -->
+      <div
+        aria-label="Informasi Profil"
+        class="bg-surface-card border border-outline-variant rounded-lg p-card-pad flex flex-col gap-gutter-lg"
+      >
+        <div
+          class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-md"
+        >
+          <span class="font-mono text-mono-xs text-primary"
+            >01 // INFORMASI PROFIL</span
+          >
+          <h2 class="font-section text-section-heading text-on-surface">
+            Identitas Karyawan
+          </h2>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Data dasar yang ditampilkan pada portal dan log aktivitas aplikasi
+            internal.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <label
+              for="prof-name"
+              class="font-label text-label-md text-on-surface"
+            >
+              Nama Lengkap
+            </label>
+            <input
+              id="prof-name"
+              name="full_name"
+              type="text"
+              required
+              class="w-full px-3.5 py-2.5 rounded-md bg-surface-muted border border-outline-variant font-body text-body-md text-on-surface focus:bg-surface-card focus:border-primary focus:ring-2 focus:ring-soft-mint-tint focus:outline-none transition-colors duration-state-change ease-state-change"
+            />
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label
+              for="prof-division"
+              class="font-label text-label-md text-on-surface"
+            >
+              Divisi Utama
+            </label>
+            <select
+              id="prof-division"
+              name="division"
+              class="w-full px-3.5 py-2.5 rounded-md bg-surface-muted border border-outline-variant font-body text-body-md text-on-surface focus:bg-surface-card focus:border-primary focus:ring-2 focus:ring-soft-mint-tint focus:outline-none transition-colors duration-state-change ease-state-change"
+            >
+              <option value="Sales & Marketing">Sales &amp; Marketing</option>
+              <option value="Operasional & Legal">
+                Operasional &amp; Legal
+              </option>
+              <option value="Finance & FAT">Finance &amp; FAT</option>
+              <option value="HR & Payroll">HR &amp; Payroll</option>
+              <option value="BOD & Manajemen">BOD &amp; Manajemen</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label
+              for="prof-email"
+              class="font-label text-label-md text-on-surface"
+            >
+              Email Korporat
+            </label>
+            <input
+              id="prof-email"
+              name="email"
+              type="email"
+              disabled
+              class="w-full px-3.5 py-2.5 rounded-md bg-surface border border-outline-variant font-body text-body-md text-on-surface-variant cursor-not-allowed focus:outline-none"
+            />
+            <span class="font-body text-body-sm text-on-surface-variant">
+              Dikelola oleh tim IT Administrator Orion.
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label
+              for="prof-phone"
+              class="font-label text-label-md text-on-surface"
+            >
+              Nomor Telepon / WhatsApp
+            </label>
+            <input
+              id="prof-phone"
+              name="phone"
+              type="tel"
+              placeholder="+62 812-xxxx-xxxx"
+              class="w-full px-3.5 py-2.5 rounded-md bg-surface-muted border border-outline-variant font-body text-body-md text-on-surface tabular-nums placeholder:text-on-surface-variant focus:bg-surface-card focus:border-primary focus:ring-2 focus:ring-soft-mint-tint focus:outline-none transition-colors duration-state-change ease-state-change"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Preferensi Workspace -->
+      <div
+        aria-label="Preferensi Workspace"
+        class="bg-surface-card border border-outline-variant rounded-lg p-card-pad flex flex-col gap-gutter-lg"
+      >
+        <div
+          class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-md"
+        >
+          <span class="font-mono text-mono-xs text-primary"
+            >02 // PREFERENSI WORKSPACE</span
+          >
+          <h2 class="font-section text-section-heading text-on-surface">
+            Tata Letak &amp; Peluncuran
+          </h2>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Atur tata letak bawaan dan perilaku peluncuran aplikasi pada beranda
+            portal.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-lg">
+          <!-- Default View & Timezone -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <label
+                for="prof-layout"
+                class="font-label text-label-md text-on-surface"
+              >
+                Tampilan Default Portal
+              </label>
+              <select
+                id="prof-layout"
+                name="default_layout"
+                class="w-full px-3.5 py-2.5 rounded-md bg-surface-muted border border-outline-variant font-body text-body-md text-on-surface focus:bg-surface-card focus:border-primary focus:ring-2 focus:ring-soft-mint-tint focus:outline-none transition-colors duration-state-change ease-state-change"
+              >
+                <option value="grid">Tampilan Grid (Bento)</option>
+                <option value="list">Tampilan Daftar (List)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label
+                for="prof-timezone"
+                class="font-label text-label-md text-on-surface"
+              >
+                Zona Waktu
+              </label>
+              <select
+                id="prof-timezone"
+                name="timezone"
+                class="w-full px-3.5 py-2.5 rounded-md bg-surface-muted border border-outline-variant font-body text-body-md text-on-surface focus:bg-surface-card focus:border-primary focus:ring-2 focus:ring-soft-mint-tint focus:outline-none transition-colors duration-state-change ease-state-change"
+              >
+                <option value="WIB">WIB (UTC+7) &mdash; Jakarta</option>
+                <option value="WITA">WITA (UTC+8) &mdash; Makassar</option>
+                <option value="WIT">WIT (UTC+9) &mdash; Jayapura</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Toggle Rows -->
+          <div
+            class="flex flex-col divide-y divide-outline-variant border border-outline-variant rounded-md bg-surface-muted"
+          >
+            <label
+              class="flex items-center justify-between gap-gutter-lg p-gutter-lg cursor-pointer"
+            >
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface"
+                  >Buka Aplikasi di Tab Baru</span
+                >
+                <span class="font-body text-body-sm text-on-surface-variant"
+                  >Menjaga halaman beranda portal tetap terbuka saat meluncurkan
+                  aplikasi.</span
+                >
+              </div>
+              <input
+                id="prof-newtab"
+                type="checkbox"
+                class="w-5 h-5 rounded-sm border-outline-variant text-primary focus:ring-primary shrink-0"
+              />
+            </label>
+
+            <label
+              class="flex items-center justify-between gap-gutter-lg p-gutter-lg cursor-pointer"
+            >
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface"
+                  >Notifikasi Pembaruan Aplikasi</span
+                >
+                <span class="font-body text-body-sm text-on-surface-variant"
+                  >Terima pemberitahuan saat ada rilis fitur baru atau jadwal
+                  pemeliharaan sistem.</span
+                >
+              </div>
+              <input
+                id="prof-notif"
+                type="checkbox"
+                class="w-5 h-5 rounded-sm border-outline-variant text-primary focus:ring-primary shrink-0"
+              />
+            </label>
+          </div>
+        </div>
+
+        <!-- Form Action Bar -->
+        <div
+          class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-gutter-sm pt-gutter-md border-t border-outline-variant"
+        >
+          <button
+            type="button"
+            data-nav="beranda"
+            class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-md bg-surface-card border border-outline-variant text-on-surface hover:border-primary hover:bg-soft-mint-tint font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span>Batal</span>
+          </button>
+          <button
+            id="btn-save-profile"
+            type="submit"
+            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            <span class="font-label text-label-lg">Simpan Perubahan</span>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Section 3: Keamanan & Sesi -->
+    <div
+      aria-label="Keamanan dan Sesi"
+      class="bg-surface-card border border-outline-variant rounded-lg p-card-pad flex flex-col gap-gutter-lg"
+    >
+      <div
+        class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-md"
+      >
+        <span class="font-mono text-mono-xs text-primary"
+          >03 // KEAMANAN &amp; SESI</span
+        >
+        <h2 class="font-section text-section-heading text-on-surface">
+          Kredensial &amp; Kontrol Sesi
+        </h2>
+        <p class="font-body text-body-sm text-on-surface-variant">
+          Pantau sesi masuk aktif dan kelola kata sandi akun portal internal
+          Anda.
+        </p>
+      </div>
+
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface-muted border border-outline-variant"
+      >
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface"
+            >Sesi Aktif Saat Ini</span
+          >
+          <span
+            id="profile-last-login"
+            class="font-body text-body-sm text-on-surface-variant tabular-nums"
+          >
+            Login terakhir: -
+          </span>
+        </div>
+        <span
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft-mint-tint text-on-primary-container font-mono text-mono-xs self-start sm:self-center whitespace-nowrap"
+        >
+          <span
+            class="w-1.5 h-1.5 rounded-full bg-fresh-leaf-green shrink-0"
+            aria-hidden="true"
+          ></span>
+          SESI AKTIF
+        </span>
+      </div>
+
+      <!-- Form 2: Ubah Kata Sandi (terhubung ke JS.html & apiChangePassword) -->
+      <form
+        id="form-change-password"
+        class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-muted border border-outline-variant"
+        autocomplete="off"
+      >
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface"
+            >Ubah Kata Sandi</span
+          >
+          <span class="font-body text-body-sm text-on-surface-variant">
+            Gunakan minimal 8 karakter dengan kombinasi huruf dan angka untuk
+            menjaga keamanan akun.
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label
+              for="pw-current"
+              class="font-label text-label-md text-on-surface"
+            >
+              Kata Sandi Saat Ini
+            </label>
+            <div class="relative flex items-center">
+              <input
+                id="pw-current"
+                type="password"
+                required
+                autocomplete="current-password"
+                placeholder="Masukkan sandi lama"
+                class="w-full pl-3.5 pr-10 py-2.5 rounded-md bg-surface-card border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-soft-mint-tint focus:outline-none transition-colors duration-state-change ease-state-change"
+              />
+              <button
+                type="button"
+                data-toggle-password="pw-current"
+                aria-label="Tampilkan kata sandi saat ini"
+                class="absolute right-2.5 p-1 text-on-surface-variant hover:text-primary rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                <svg
+                  class="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label
+              for="pw-new"
+              class="font-label text-label-md text-on-surface"
+            >
+              Kata Sandi Baru
+            </label>
+            <div class="relative flex items-center">
+              <input
+                id="pw-new"
+                type="password"
+                required
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="Minimal 8 karakter"
+                class="w-full pl-3.5 pr-10 py-2.5 rounded-md bg-surface-card border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-soft-mint-tint focus:outline-none transition-colors duration-state-change ease-state-change"
+              />
+              <button
+                type="button"
+                data-toggle-password="pw-new"
+                aria-label="Tampilkan kata sandi baru"
+                class="absolute right-2.5 p-1 text-on-surface-variant hover:text-primary rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                <svg
+                  class="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label
+              for="pw-confirm"
+              class="font-label text-label-md text-on-surface"
+            >
+              Konfirmasi Sandi Baru
+            </label>
+            <div class="relative flex items-center">
+              <input
+                id="pw-confirm"
+                type="password"
+                required
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="Ulangi sandi baru"
+                class="w-full pl-3.5 pr-10 py-2.5 rounded-md bg-surface-card border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-soft-mint-tint focus:outline-none transition-colors duration-state-change ease-state-change"
+              />
+              <button
+                type="button"
+                data-toggle-password="pw-confirm"
+                aria-label="Tampilkan konfirmasi kata sandi baru"
+                class="absolute right-2.5 p-1 text-on-surface-variant hover:text-primary rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                <svg
+                  class="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button
+            id="btn-change-pw"
+            type="submit"
+            class="inline-flex items-center justify-center px-gutter-lg py-2 rounded-md border border-primary bg-soft-mint-tint text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            <span>Perbarui Kata Sandi</span>
+          </button>
+        </div>
+      </form>
+
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-xs border-t border-outline-variant"
+      >
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface"
+            >Keluar dari Semua Perangkat</span
+          >
+          <span class="font-body text-body-sm text-on-surface-variant"
+            >Mengakhiri seluruh sesi login aktif di browser atau perangkat
+            lain.</span
+          >
+        </div>
+        <button
+          id="btn-logout-all"
+          type="button"
+          class="inline-flex items-center justify-center px-gutter-lg py-2 rounded-md border border-outline-variant bg-surface-card text-error hover:bg-surface font-label text-label-md whitespace-nowrap transition-colors duration-state-change"
+        >
+          <span>Keluar Semua Sesi</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Clean Corporate Footer -->
+  <footer class="border-t border-outline-variant bg-surface">
+    <div
+      class="max-w-7xl mx-auto px-gutter-lg sm:px-page-margin py-card-pad flex flex-col sm:flex-row items-center justify-between gap-gutter-md"
+    >
+      <p
+        class="font-body text-body-sm text-on-surface-variant text-center sm:text-left"
+      >
+        &copy; 2026 PT. Orion Neoteknologi Ekosistem &mdash; Internal Use Only
+      </p>
+      <span
+        class="inline-flex items-center px-3 py-1 rounded-full bg-surface-card border border-outline-variant text-on-surface-variant font-badge text-badge-sm whitespace-nowrap"
+      >
+        ONE Messaging Workspace &bull; Versi Portal 1.0
+      </span>
+    </div>
+  </footer>
+</section>

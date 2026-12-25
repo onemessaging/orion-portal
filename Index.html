@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Orion Digital Apps Portal — PT. Orion Neoteknologi Ekosistem</title>
+    <?!= include('CSS'); ?>
+  </head>
+  <body class="bg-surface text-on-surface font-body min-h-screen antialiased">
+    <div
+      id="app-boot-splash"
+      class="fixed inset-0 z-50 bg-surface flex flex-col items-center justify-center gap-3"
+    >
+      <img
+        data-orion-logo
+        alt="Logo Orion ONE Messaging"
+        class="h-12 w-auto object-contain"
+      />
+      <div class="orion-spinner orion-spinner-dark"></div>
+      <p class="text-xs font-medium text-on-surface-variant">
+        Memuat Orion Digital Apps Portal...
+      </p>
+    </div>
+
+    <?!= include('ViewSignIn'); ?> <?!= include('ViewSignUp'); ?> <?!=
+    include('ViewBeranda'); ?> <?!= include('ViewProfil'); ?>
+
+    <!-- Global Confirm / Info Modal -->
+    <div
+      id="orion-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="orion-modal-title"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-on-surface/50 backdrop-blur-[1px]"
+      hidden
+    >
+      <div
+        class="w-full max-w-sm bg-surface-card border border-outline-variant rounded-lg shadow-xl p-6 space-y-4"
+      >
+        <div class="space-y-1.5">
+          <h3
+            id="orion-modal-title"
+            class="text-base font-semibold font-section text-on-surface"
+          >
+            Konfirmasi
+          </h3>
+          <p
+            id="orion-modal-message"
+            class="text-body-sm text-on-surface-variant"
+          ></p>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            id="orion-modal-cancel"
+            class="rounded-md border border-outline-variant bg-surface-card hover:bg-soft-mint-tint hover:border-primary px-4 py-2 text-label-md font-label text-on-surface transition-colors duration-state-change"
+          >
+            Batal
+          </button>
+          <button
+            type="button"
+            id="orion-modal-confirm"
+            class="rounded-md bg-primary hover:bg-primary-hover px-4 py-2 text-label-md font-label text-on-primary transition-colors duration-state-change"
+          >
+            Lanjutkan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div
+      id="orion-toast-container"
+      aria-live="polite"
+      class="fixed top-20 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"
+    ></div>
+
+    <?!= include('Logo'); ?>
+    <script>
+      window.ORION_INITIAL_VIEW = "<?= initialView ?>";
+    </script>
+    <?!= include('JS'); ?>
+  </body>
+</html>

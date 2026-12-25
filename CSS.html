@@ -1,0 +1,230 @@
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+  rel="stylesheet"
+/>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          primary: "#138746",
+          "on-primary": "#FFFFFF",
+          "primary-hover": "#009B4D",
+          "primary-container": "#E6F4EB",
+          "on-primary-container": "#0A4021",
+          "fresh-leaf-green": "#4DB45B",
+          "dark-forest-green": "#0A4021",
+          "soft-mint-tint": "#E6F4EB",
+          surface: "#F4F7F5",
+          "surface-muted": "#F8FAF9",
+          "surface-card": "#FFFFFF",
+          "on-surface": "#0F172A",
+          "on-surface-variant": "#475569",
+          outline: "#94A3B8",
+          "outline-variant": "#E2E8F0",
+          success: "#138344",
+          warning: "#B45309",
+          error: "#BA1A1A",
+          "on-error": "#FFFFFF",
+        },
+        fontFamily: {
+          heading: ['"Plus Jakarta Sans"', "Inter", "system-ui", "sans-serif"],
+          title: ['"Plus Jakarta Sans"', "Inter", "system-ui", "sans-serif"],
+          section: ['"Plus Jakarta Sans"', "Inter", "system-ui", "sans-serif"],
+          sans: ["Inter", "system-ui", "sans-serif"],
+          body: ["Inter", "system-ui", "sans-serif"],
+          label: ["Inter", "system-ui", "sans-serif"],
+          badge: ["Inter", "system-ui", "sans-serif"],
+          mono: [
+            '"IBM Plex Mono"',
+            "ui-monospace",
+            "SFMono-Regular",
+            "monospace",
+          ],
+        },
+        fontSize: {
+          "hero-title": [
+            "30px",
+            { lineHeight: "38px", fontWeight: "700", letterSpacing: "-0.6px" },
+          ],
+          "section-heading": [
+            "18px",
+            { lineHeight: "26px", fontWeight: "600", letterSpacing: "-0.2px" },
+          ],
+          "card-title": [
+            "16px",
+            { lineHeight: "24px", fontWeight: "600", letterSpacing: "-0.1px" },
+          ],
+          "body-md": ["14px", { lineHeight: "22px", fontWeight: "400" }],
+          "body-sm": ["13px", { lineHeight: "20px", fontWeight: "400" }],
+          "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+          "label-md": [
+            "12px",
+            { lineHeight: "16px", fontWeight: "500", letterSpacing: "0.1px" },
+          ],
+          "badge-sm": [
+            "12px",
+            { lineHeight: "14px", fontWeight: "600", letterSpacing: "0.2px" },
+          ],
+          "mono-xs": [
+            "11px",
+            { lineHeight: "16px", fontWeight: "500", letterSpacing: "0.3px" },
+          ],
+        },
+        spacing: {
+          "gutter-xs": "4px",
+          "gutter-sm": "8px",
+          "gutter-md": "12px",
+          "gutter-lg": "16px",
+          "card-gap": "20px",
+          "card-pad": "24px",
+          section: "28px",
+          "page-margin": "24px",
+        },
+        borderRadius: {
+          sm: "6px",
+          DEFAULT: "8px",
+          md: "12px",
+          lg: "16px",
+          xl: "20px",
+          full: "9999px",
+        },
+        boxShadow: {
+          card: "0 1px 3px 0 rgba(10, 64, 33, 0.06), 0 1px 2px -1px rgba(10, 64, 33, 0.04)",
+          "card-hover":
+            "0 10px 24px -8px rgba(19, 135, 70, 0.14), 0 4px 10px -4px rgba(10, 64, 33, 0.06)",
+        },
+        transitionDuration: {
+          "state-change": "150ms",
+        },
+        transitionTimingFunction: {
+          "state-change": "ease-out",
+        },
+      },
+    },
+  };
+</script>
+<style>
+  [hidden] {
+    display: none !important;
+  }
+  html,
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    background-color: #f4f7f5;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  .font-heading,
+  .font-title,
+  .font-section {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  }
+  .spa-view {
+    animation: fadeInView 0.18s ease-out;
+  }
+  @keyframes fadeInView {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* List mode overrides matching home.html CPaaS layout */
+  .view-list .app-cards-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .view-list .app-card {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 16px;
+    padding: 16px 20px !important;
+  }
+  .view-list .app-card-main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .view-list .app-card-header {
+    margin-bottom: 0 !important;
+    flex-shrink: 0;
+  }
+  .view-list .app-card-copy {
+    margin-bottom: 0 !important;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .view-list .app-card-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .view-list .app-card-footer {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+    flex-shrink: 0;
+    width: auto;
+    gap: 12px;
+  }
+  @media (max-width: 767px) {
+    .view-list .app-card {
+      flex-direction: column !important;
+      align-items: stretch !important;
+    }
+    .view-list .app-card-main {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+    .view-list .app-card-footer {
+      border-top: 1px solid #e2e8f0 !important;
+      padding-top: 12px !important;
+      justify-content: space-between;
+    }
+  }
+
+  .orion-spinner {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    border-radius: 9999px;
+    animation: spin 0.7s linear infinite;
+  }
+  .orion-spinner-dark {
+    border-color: rgba(19, 135, 70, 0.2);
+    border-top-color: #138746;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #c7d5cb;
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+</style>

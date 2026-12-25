@@ -1,0 +1,1162 @@
+<script>
+  (function () {
+    "use strict";
+
+    var STORAGE_TOKEN = "orion_portal_session_token";
+    var STORAGE_USER = "orion_portal_user_cache";
+    var STORAGE_APPS = "orion_portal_apps_cache";
+    var STORAGE_REMEMBER = "orion_portal_remember_device";
+
+    var state = {
+      token: "",
+      user: null,
+      apps: [],
+      rememberDevice: false,
+      activeView: "signin",
+      selectedCategory: "all",
+      searchQuery: "",
+      layout: "grid",
+    };
+
+    var ICON_SVGS = {
+      calculator:
+        '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg>',
+      tag: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>',
+      "file-text":
+        '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+      "trending-up":
+        '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
+      megaphone:
+        '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
+      inbox:
+        '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>',
+      send: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
+      bell: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+      "file-signature":
+        '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+      wallet:
+        '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
+      users:
+        '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      link: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+      globe:
+        '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+      chart:
+        '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>',
+      shield:
+        '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+      folder:
+        '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>',
+    };
+
+    function $(id) {
+      return document.getElementById(id);
+    }
+
+    function escapeHtml(str) {
+      return String(str === null || str === undefined ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function callGas(fnName) {
+      var args = Array.prototype.slice.call(arguments, 1);
+      return new Promise(function (resolve, reject) {
+        if (
+          typeof google === "undefined" ||
+          !google.script ||
+          !google.script.run
+        ) {
+          reject(new Error("Runtime Google Apps Script tidak terdeteksi."));
+          return;
+        }
+        var runner = google.script.run
+          .withSuccessHandler(function (res) {
+            resolve(res);
+          })
+          .withFailureHandler(function (err) {
+            reject(err);
+          });
+        runner[fnName].apply(runner, args);
+      });
+    }
+
+    function setButtonLoading(btn, isLoading, labelText) {
+      if (!btn) return;
+      btn.disabled = isLoading;
+      if (isLoading) {
+        btn.dataset.origHtml = btn.innerHTML;
+        btn.innerHTML =
+          '<span class="orion-spinner"></span><span>Memproses...</span>';
+      } else if (labelText) {
+        btn.innerHTML = "<span>" + escapeHtml(labelText) + "</span>";
+      } else if (btn.dataset.origHtml) {
+        btn.innerHTML = btn.dataset.origHtml;
+      }
+    }
+
+    function showToast(message, type) {
+      var container = $("orion-toast-container");
+      if (!container) return;
+      var dotClass = "bg-fresh-leaf-green";
+      var boxClass = "bg-dark-forest-green text-on-primary border-primary";
+      if (type === "error") {
+        boxClass = "bg-error text-on-error border-error";
+        dotClass = "bg-white";
+      } else if (type === "warning") {
+        boxClass = "bg-warning text-white border-warning";
+        dotClass = "bg-amber-200";
+      }
+
+      var el = document.createElement("div");
+      el.className =
+        "pointer-events-auto flex items-center gap-gutter-md px-gutter-lg py-gutter-md rounded-md border shadow-lg transition-all duration-200 font-body text-body-sm " +
+        boxClass;
+      el.innerHTML =
+        '<span class="w-2 h-2 rounded-full shrink-0 ' +
+        dotClass +
+        '" aria-hidden="true"></span><span>' +
+        escapeHtml(message) +
+        "</span>";
+      container.appendChild(el);
+      setTimeout(function () {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(-4px)";
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 220);
+      }, 3200);
+    }
+
+    function showModal(options) {
+      var modal = $("orion-modal");
+      var titleEl = $("orion-modal-title");
+      var msgEl = $("orion-modal-message");
+      var cancelBtn = $("orion-modal-cancel");
+      var confirmBtn = $("orion-modal-confirm");
+
+      titleEl.textContent = options.title || "Konfirmasi";
+      msgEl.textContent = options.message || "";
+      confirmBtn.textContent = options.confirmText || "Lanjutkan";
+      cancelBtn.hidden = Boolean(options.hideCancel);
+
+      confirmBtn.className = options.danger
+        ? "rounded-md bg-error hover:opacity-90 px-4 py-2 text-label-md font-label text-on-error transition-colors duration-state-change"
+        : "rounded-md bg-primary hover:bg-primary-hover px-4 py-2 text-label-md font-label text-on-primary transition-colors duration-state-change";
+
+      function cleanup() {
+        modal.hidden = true;
+        cancelBtn.onclick = null;
+        confirmBtn.onclick = null;
+      }
+
+      cancelBtn.onclick = cleanup;
+      confirmBtn.onclick = function () {
+        cleanup();
+        if (typeof options.onConfirm === "function") options.onConfirm();
+      };
+      modal.hidden = false;
+    }
+
+    function clearStorageArea(store) {
+      try {
+        store.removeItem(STORAGE_TOKEN);
+        store.removeItem(STORAGE_USER);
+        store.removeItem(STORAGE_APPS);
+        store.removeItem(STORAGE_REMEMBER);
+      } catch (e) {}
+    }
+
+    function saveLocalCache() {
+      var primary = state.rememberDevice ? localStorage : sessionStorage;
+      var other = state.rememberDevice ? sessionStorage : localStorage;
+      clearStorageArea(other);
+      try {
+        if (state.token) primary.setItem(STORAGE_TOKEN, state.token);
+        if (state.user)
+          primary.setItem(STORAGE_USER, JSON.stringify(state.user));
+        if (state.apps)
+          primary.setItem(STORAGE_APPS, JSON.stringify(state.apps));
+        if (state.rememberDevice) primary.setItem(STORAGE_REMEMBER, "1");
+      } catch (e) {}
+    }
+
+    function clearLocalSession() {
+      state.token = "";
+      state.user = null;
+      state.apps = [];
+      state.rememberDevice = false;
+      clearStorageArea(sessionStorage);
+      clearStorageArea(localStorage);
+    }
+
+    function hydrateLogos() {
+      if (!window.ORION_LOGO_DATA_URI) return;
+      document.querySelectorAll("img[data-orion-logo]").forEach(function (img) {
+        img.src = window.ORION_LOGO_DATA_URI;
+      });
+    }
+
+    function updateDateBadge() {
+      var el = $("current-date-id");
+      if (!el) return;
+      var tzMap = {
+        WIB: "Asia/Jakarta",
+        WITA: "Asia/Makassar",
+        WIT: "Asia/Jayapura",
+      };
+      var tzKey = (state.user && state.user.timezone) || "WIB";
+      var tz = tzMap[tzKey] || "Asia/Jakarta";
+      try {
+        var fmt = new Intl.DateTimeFormat("id-ID", {
+          timeZone: tz,
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        });
+        el.textContent = fmt.format(new Date()) + " " + tzKey;
+      } catch (e) {
+        el.textContent = new Date().toLocaleDateString("id-ID");
+      }
+    }
+
+    function navigateTo(view) {
+      var allowed = ["signin", "signup", "beranda", "profil"];
+      if (allowed.indexOf(view) === -1) view = "signin";
+      if ((view === "beranda" || view === "profil") && !state.token)
+        view = "signin";
+      if ((view === "signin" || view === "signup") && state.token && state.user)
+        view = "beranda";
+
+      state.activeView = view;
+      allowed.forEach(function (v) {
+        var sec = $("view-" + v);
+        if (sec) sec.hidden = v !== view;
+      });
+
+      if (view === "signin") {
+        resetSignInForm();
+      } else if (view === "signup") {
+        resetSignUpForm();
+      } else if (view === "beranda") {
+        syncHeaderAndProfile();
+        renderBeranda();
+      } else if (view === "profil") {
+        syncHeaderAndProfile();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function syncHeaderAndProfile() {
+      if (!state.user) return;
+      var u = state.user;
+      $("header-avatar-initials").textContent = u.initials || "ON";
+      $("header-user-name").textContent = u.fullName || "Pengguna";
+      $("hero-user-name").textContent = (u.fullName || "Rekan Orion").split(
+        " ",
+      )[0];
+
+      $("profile-avatar-circle").textContent = u.initials || "ON";
+      $("profile-display-name").textContent = u.fullName || "-";
+      $("profile-display-email").textContent = u.email || "-";
+      $("profile-display-division").textContent = u.division || "-";
+      $("profile-display-id").textContent = "ID: " + (u.userId || "-");
+      $("profile-last-login").textContent =
+        "Login terakhir: " + (u.lastLogin || "-");
+
+      $("prof-name").value = u.fullName || "";
+      $("prof-division").value = u.division || "Sales & Marketing";
+      $("prof-email").value = u.email || "";
+      $("prof-phone").value = u.phone || "";
+      $("prof-layout").value = u.defaultLayout || "grid";
+      $("prof-timezone").value = u.timezone || "WIB";
+      $("prof-newtab").checked = u.openNewTab !== false;
+      $("prof-notif").checked = u.notifications !== false;
+
+      state.layout = u.defaultLayout === "list" ? "list" : "grid";
+      updateDateBadge();
+      applyLayoutButtons();
+    }
+
+    function applyLayoutButtons() {
+      var sec = $("view-beranda");
+      var btnGrid = $("btn-view-grid");
+      var btnList = $("btn-view-list");
+      if (!sec || !btnGrid || !btnList) return;
+      if (state.layout === "list") {
+        sec.classList.add("view-list");
+        btnList.setAttribute("aria-pressed", "true");
+        btnGrid.setAttribute("aria-pressed", "false");
+        btnList.className =
+          "inline-flex items-center justify-center w-8 h-8 rounded-sm bg-primary text-on-primary transition-colors duration-state-change ease-state-change";
+        btnGrid.className =
+          "inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface-muted text-on-surface-variant hover:text-primary hover:bg-soft-mint-tint transition-colors duration-state-change ease-state-change";
+      } else {
+        sec.classList.remove("view-list");
+        btnGrid.setAttribute("aria-pressed", "true");
+        btnList.setAttribute("aria-pressed", "false");
+        btnGrid.className =
+          "inline-flex items-center justify-center w-8 h-8 rounded-sm bg-primary text-on-primary transition-colors duration-state-change ease-state-change";
+        btnList.className =
+          "inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface-muted text-on-surface-variant hover:text-primary hover:bg-soft-mint-tint transition-colors duration-state-change ease-state-change";
+      }
+    }
+
+    function getPinnedSet() {
+      var arr =
+        state.user && Array.isArray(state.user.pinnedApps)
+          ? state.user.pinnedApps
+          : [];
+      var set = {};
+      arr.forEach(function (id) {
+        set[id] = true;
+      });
+      return set;
+    }
+
+    function getCategoryCounts() {
+      var counts = { all: state.apps.length };
+      state.apps.forEach(function (app) {
+        counts[app.category] = (counts[app.category] || 0) + 1;
+      });
+      return counts;
+    }
+
+    function renderCategoryPills() {
+      var wrap = $("category-filter-pills");
+      if (!wrap) return;
+      var counts = getCategoryCounts();
+      var nonAllCats = Object.keys(counts).filter(function (k) {
+        return k !== "all";
+      });
+      var cats =
+        nonAllCats.length <= 1 ? nonAllCats : ["all"].concat(nonAllCats);
+      if (nonAllCats.length === 1) {
+        state.selectedCategory = nonAllCats[0];
+      } else if (
+        state.selectedCategory !== "all" &&
+        !counts[state.selectedCategory]
+      ) {
+        state.selectedCategory = "all";
+      }
+
+      wrap.innerHTML = cats
+        .map(function (cat) {
+          var isActive = state.selectedCategory === cat;
+          var label = cat === "all" ? "Semua Aplikasi" : cat;
+          var cls = isActive
+            ? "bg-primary text-on-primary border-primary"
+            : "bg-surface-muted text-on-surface-variant border-outline-variant hover:border-primary hover:text-primary hover:bg-soft-mint-tint";
+          return (
+            '<button type="button" data-cat-filter="' +
+            escapeHtml(cat) +
+            '" aria-pressed="' +
+            (isActive ? "true" : "false") +
+            '" class="inline-flex items-center px-gutter-lg py-1.5 rounded-full border font-label text-label-md whitespace-nowrap transition-colors duration-state-change ease-state-change ' +
+            cls +
+            '">' +
+            "<span>" +
+            escapeHtml(label) +
+            " (" +
+            counts[cat] +
+            ")</span>" +
+            "</button>"
+          );
+        })
+        .join("");
+
+      wrap.querySelectorAll("[data-cat-filter]").forEach(function (btn) {
+        btn.onclick = function () {
+          state.selectedCategory = btn.getAttribute("data-cat-filter");
+          renderBeranda();
+        };
+      });
+    }
+
+    function getAppMetaTag(app) {
+      if (!app.isBuiltIn) return "Custom \u2022 Link";
+      if (app.appId === "app-rate-notif") return "CPaaS \u2022 Gateway";
+      if (app.appId === "app-mou-tracking") return "SSO \u2022 Legal";
+      if (app.category === "Finance & FAT" || app.category === "HR & Payroll")
+        return "SSO \u2022 Terenkripsi";
+      return "SSO \u2022 Internal";
+    }
+
+    function getModuleCode(app, index) {
+      var num = String((index || 0) + 1);
+      if (num.length < 2) num = "0" + num;
+      return "MOD-" + num;
+    }
+
+    function createAppCardHtml(app, isPinned, modIndex) {
+      var iconSvg = ICON_SVGS[app.icon] || ICON_SVGS.link;
+      var hasUrl = Boolean(app.url && /^https?:\/\//i.test(app.url));
+      var canDelete =
+        !app.isBuiltIn &&
+        state.user &&
+        (String(state.user.role || "").toUpperCase() === "ADMIN" ||
+          String(app.createdBy || "").toLowerCase() ===
+            String(state.user.email || "").toLowerCase());
+      var metaTag = hasUrl ? getAppMetaTag(app) : "URL Belum Diisi";
+      var metaCls = hasUrl
+        ? "text-on-surface-variant"
+        : "text-warning font-semibold";
+
+      return (
+        '<article class="app-card h-full flex flex-col justify-between bg-surface-card border border-outline-variant rounded-lg p-card-pad hover:border-primary hover:shadow-card-hover transition-all duration-state-change ease-state-change">' +
+        '<div class="app-card-main">' +
+        '<header class="app-card-header flex items-start justify-between gap-gutter-md mb-gutter-lg">' +
+        '<div class="flex items-center gap-gutter-md">' +
+        '<div class="w-10 h-10 rounded-md bg-soft-mint-tint flex items-center justify-center text-primary shrink-0" aria-hidden="true">' +
+        iconSvg +
+        "</div>" +
+        '<span class="font-mono text-mono-xs text-on-surface-variant whitespace-nowrap">' +
+        escapeHtml(getModuleCode(app, modIndex)) +
+        "</span>" +
+        "</div>" +
+        '<div class="flex items-center gap-gutter-xs">' +
+        '<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-soft-mint-tint text-on-primary-container font-badge text-badge-sm whitespace-nowrap">' +
+        escapeHtml(app.category) +
+        "</span>" +
+        '<button type="button" data-pin-app="' +
+        escapeHtml(app.appId) +
+        '" title="' +
+        (isPinned ? "Lepas sematan" : "Sematkan") +
+        '" aria-label="' +
+        (isPinned ? "Lepas sematan " : "Sematkan ") +
+        escapeHtml(app.title) +
+        '" aria-pressed="' +
+        (isPinned ? "true" : "false") +
+        '" class="inline-flex items-center justify-center w-7 h-7 rounded-full transition-colors duration-state-change ' +
+        (isPinned
+          ? "text-primary bg-soft-mint-tint"
+          : "text-on-surface-variant hover:text-primary hover:bg-soft-mint-tint") +
+        '">' +
+        '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="' +
+        (isPinned ? "currentColor" : "none") +
+        '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' +
+        "</button>" +
+        (canDelete
+          ? '<button type="button" data-del-app="' +
+            escapeHtml(app.appId) +
+            '" data-del-title="' +
+            escapeHtml(app.title) +
+            '" title="Hapus link" aria-label="Hapus ' +
+            escapeHtml(app.title) +
+            '" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-on-surface-variant hover:text-error hover:bg-red-50 transition-colors duration-state-change">' +
+            '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>' +
+            "</button>"
+          : "") +
+        "</div>" +
+        "</header>" +
+        '<div class="app-card-copy mb-5">' +
+        '<h3 class="font-title text-card-title text-on-surface mb-1.5">' +
+        escapeHtml(app.title) +
+        "</h3>" +
+        '<p class="app-card-desc font-body text-body-sm text-on-surface-variant text-pretty">' +
+        escapeHtml(app.description || "") +
+        "</p>" +
+        "</div>" +
+        "</div>" +
+        '<footer class="app-card-footer pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">' +
+        '<span class="font-mono text-mono-xs ' +
+        metaCls +
+        ' whitespace-nowrap">' +
+        escapeHtml(metaTag) +
+        "</span>" +
+        '<button type="button" data-launch-app="' +
+        escapeHtml(app.appId) +
+        '" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2 rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">' +
+        '<span class="font-label text-label-md">Buka Aplikasi</span>' +
+        '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
+        "</button>" +
+        "</footer>" +
+        "</article>"
+      );
+    }
+
+    function bindCardEvents(container) {
+      container.querySelectorAll("[data-pin-app]").forEach(function (btn) {
+        btn.onclick = function () {
+          handleTogglePin(btn.getAttribute("data-pin-app"));
+        };
+      });
+      container.querySelectorAll("[data-del-app]").forEach(function (btn) {
+        btn.onclick = function () {
+          var appId = btn.getAttribute("data-del-app");
+          var title = btn.getAttribute("data-del-title") || "aplikasi ini";
+          showModal({
+            title: "Hapus Link Aplikasi",
+            message:
+              'Apakah Anda yakin ingin menghapus "' + title + '" dari portal?',
+            confirmText: "Hapus",
+            danger: true,
+            onConfirm: function () {
+              handleDeleteApp(appId);
+            },
+          });
+        };
+      });
+      container.querySelectorAll("[data-launch-app]").forEach(function (btn) {
+        btn.onclick = function () {
+          var appId = btn.getAttribute("data-launch-app");
+          var app = state.apps.find(function (a) {
+            return a.appId === appId;
+          });
+          if (!app) return;
+          if (!app.url || !/^https?:\/\//i.test(app.url)) {
+            showToast(
+              'URL untuk "' +
+                app.title +
+                '" belum dikonfigurasi di Google Sheets tab Apps.',
+              "warning",
+            );
+            return;
+          }
+          showToast("Membuka " + app.title + "...", "info");
+          var openNew =
+            state.user && state.user.openNewTab !== undefined
+              ? state.user.openNewTab && app.openNewTab !== false
+              : app.openNewTab !== false;
+          if (openNew) {
+            window.open(app.url, "_blank", "noopener,noreferrer");
+          } else {
+            window.top.location.href = app.url;
+          }
+        };
+      });
+    }
+
+    function renderBeranda() {
+      var counts = getCategoryCounts();
+      var catCount = Object.keys(counts).filter(function (k) {
+        return k !== "all";
+      }).length;
+      var pinnedSet = getPinnedSet();
+      var pinnedList = state.apps.filter(function (a) {
+        return pinnedSet[a.appId];
+      });
+
+      var modIndexMap = {};
+      state.apps.forEach(function (app, idx) {
+        modIndexMap[app.appId] = idx;
+      });
+
+      $("kpi-total-apps").textContent = state.apps.length + " Aktif";
+      $("kpi-total-cats").textContent = catCount + " Divisi";
+      $("kpi-total-pinned").textContent = pinnedList.length + " Favorit";
+
+      renderCategoryPills();
+
+      var q = state.searchQuery.trim().toLowerCase();
+      var filtered = state.apps.filter(function (app) {
+        var matchCat =
+          state.selectedCategory === "all" ||
+          app.category === state.selectedCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        return (
+          app.title.toLowerCase().indexOf(q) >= 0 ||
+          app.description.toLowerCase().indexOf(q) >= 0 ||
+          app.category.toLowerCase().indexOf(q) >= 0
+        );
+      });
+
+      var pinnedSec = $("pinned-section");
+      var pinnedWrap = $("pinned-apps-container");
+      if (pinnedList.length > 0 && !q && state.selectedCategory === "all") {
+        pinnedSec.hidden = false;
+        pinnedWrap.innerHTML = pinnedList
+          .map(function (app) {
+            return createAppCardHtml(app, true, modIndexMap[app.appId]);
+          })
+          .join("");
+        bindCardEvents(pinnedWrap);
+      } else {
+        pinnedSec.hidden = true;
+      }
+
+      $("apps-section-heading").textContent =
+        state.selectedCategory === "all"
+          ? "Semua Aplikasi"
+          : state.selectedCategory;
+      $("apps-visible-count").textContent =
+        "Menampilkan " + filtered.length + " aplikasi";
+
+      var grid = $("apps-grid-container");
+      var empty = $("apps-empty-state");
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.hidden = false;
+      } else {
+        empty.hidden = true;
+        grid.innerHTML = filtered
+          .map(function (app) {
+            return createAppCardHtml(
+              app,
+              Boolean(pinnedSet[app.appId]),
+              modIndexMap[app.appId],
+            );
+          })
+          .join("");
+        bindCardEvents(grid);
+      }
+    }
+
+    function handleTogglePin(appId) {
+      if (!state.user) return;
+      if (!Array.isArray(state.user.pinnedApps)) state.user.pinnedApps = [];
+      var idx = state.user.pinnedApps.indexOf(appId);
+      if (idx >= 0) state.user.pinnedApps.splice(idx, 1);
+      else state.user.pinnedApps.push(appId);
+      saveLocalCache();
+      renderBeranda();
+
+      callGas("apiTogglePin", state.token, appId)
+        .then(function (res) {
+          if (res && res.ok) {
+            state.user.pinnedApps = res.pinnedApps;
+            saveLocalCache();
+            showToast(
+              res.isPinned
+                ? "Aplikasi disematkan ke favorit."
+                : "Sematan aplikasi dilepas.",
+              "success",
+            );
+          }
+        })
+        .catch(function () {
+          showToast("Gagal menyinkronkan sematan ke server.", "error");
+        });
+    }
+
+    function handleDeleteApp(appId) {
+      callGas("apiDeleteCustomApp", state.token, appId)
+        .then(function (res) {
+          if (res && res.ok) {
+            state.apps = res.apps || [];
+            saveLocalCache();
+            renderBeranda();
+            showToast("Link aplikasi berhasil dihapus.", "success");
+          } else {
+            showToast(
+              (res && res.error) || "Gagal menghapus aplikasi.",
+              "error",
+            );
+          }
+        })
+        .catch(function (err) {
+          showToast("Error: " + err.message, "error");
+        });
+    }
+
+    function resetSignInForm() {
+      var form = $("form-signin");
+      if (form) form.reset();
+      var emailEl = $("signin-email");
+      var passEl = $("signin-password");
+      var remEl = $("signin-remember");
+      if (emailEl) emailEl.value = "";
+      if (passEl) {
+        passEl.value = "";
+        passEl.type = "password";
+      }
+      if (remEl) remEl.checked = false;
+    }
+
+    function canSeeAllDivisionsClient() {
+      if (!state.user) return false;
+      var role = String(state.user.role || "")
+        .trim()
+        .toUpperCase();
+      var div = String(state.user.division || "")
+        .trim()
+        .toLowerCase();
+      return role === "ADMIN" || div === "bod & manajemen";
+    }
+
+    function resetSignUpForm() {
+      var form = $("form-signup");
+      if (form) form.reset();
+      var nameEl = $("signup-name");
+      var emailEl = $("signup-email");
+      var divEl = $("signup-division");
+      var passEl = $("signup-password");
+      var confEl = $("signup-confirm");
+      var agreeEl = $("signup-agree");
+      if (nameEl) nameEl.value = "";
+      if (emailEl) emailEl.value = "";
+      if (divEl) divEl.selectedIndex = 0;
+      if (passEl) {
+        passEl.value = "";
+        passEl.type = "password";
+      }
+      if (confEl) {
+        confEl.value = "";
+        confEl.type = "password";
+      }
+      if (agreeEl) agreeEl.checked = false;
+    }
+
+    function resetAddLinkForm() {
+      var form = $("form-add-link");
+      if (form) form.reset();
+      var catSel = $("add-category");
+      if (catSel && state.user) {
+        if (canSeeAllDivisionsClient()) {
+          catSel.disabled = false;
+          if (state.user.division) catSel.value = state.user.division;
+        } else {
+          catSel.value = state.user.division || "Sales & Marketing";
+          catSel.disabled = true;
+        }
+      }
+      var iconVal = $("add-icon-value");
+      if (iconVal) iconVal.value = "link";
+      document.querySelectorAll(".icon-pick-btn").forEach(function (btn) {
+        var active = btn.getAttribute("data-icon-pick") === "link";
+        btn.setAttribute("aria-checked", active ? "true" : "false");
+        btn.className =
+          "icon-pick-btn w-11 h-11 rounded-md flex items-center justify-center transition-colors duration-state-change " +
+          (active
+            ? "bg-soft-mint-tint border-2 border-primary text-primary"
+            : "bg-surface-muted border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary hover:bg-soft-mint-tint");
+      });
+    }
+
+    function openAddAppModal() {
+      var modal = $("add-app-modal");
+      if (!modal) return;
+      resetAddLinkForm();
+      modal.hidden = false;
+      var firstInput = $("add-title");
+      if (firstInput) firstInput.focus();
+    }
+
+    function closeAddAppModal() {
+      var modal = $("add-app-modal");
+      if (!modal) return;
+      modal.hidden = true;
+      resetAddLinkForm();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll("[data-nav]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          navigateTo(btn.getAttribute("data-nav"));
+        });
+      });
+
+      document
+        .querySelectorAll("[data-toggle-password]")
+        .forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var target = $(btn.getAttribute("data-toggle-password"));
+            if (!target) return;
+            target.type = target.type === "password" ? "text" : "password";
+          });
+        });
+
+      $("btn-forgot-password").addEventListener("click", function () {
+        showModal({
+          title: "Lupa Kata Sandi?",
+          message:
+            "Untuk alasan keamanan, silakan hubungi Administrator IT PT. Orion Neoteknologi Ekosistem agar kata sandi akun Anda direset.",
+          confirmText: "Mengerti",
+          hideCancel: true,
+        });
+      });
+
+      $("form-signin").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var btn = $("btn-signin-submit");
+        var remember = Boolean(
+          $("signin-remember") && $("signin-remember").checked,
+        );
+        setButtonLoading(btn, true);
+        callGas("apiLogin", {
+          email: $("signin-email").value.trim(),
+          password: $("signin-password").value,
+          rememberDevice: remember,
+        })
+          .then(function (res) {
+            setButtonLoading(btn, false, "Masuk ke Portal");
+            if (res && res.ok) {
+              state.token = res.token;
+              state.user = res.user;
+              state.apps = res.apps || [];
+              state.rememberDevice = remember;
+              saveLocalCache();
+              resetSignInForm();
+              showToast(
+                "Selamat datang, " + state.user.fullName + "!",
+                "success",
+              );
+              navigateTo("beranda");
+            } else {
+              showToast((res && res.error) || "Gagal masuk.", "error");
+            }
+          })
+          .catch(function (err) {
+            setButtonLoading(btn, false, "Masuk ke Portal");
+            showToast("Gagal terhubung: " + err.message, "error");
+          });
+      });
+
+      $("form-signup").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var btn = $("btn-signup-submit");
+        setButtonLoading(btn, true);
+        callGas("apiRegister", {
+          fullName: $("signup-name").value.trim(),
+          email: $("signup-email").value.trim(),
+          division: $("signup-division").value,
+          password: $("signup-password").value,
+          confirmPassword: $("signup-confirm").value,
+          agreeTerms: $("signup-agree").checked,
+        })
+          .then(function (res) {
+            setButtonLoading(btn, false, "Daftar Akun");
+            if (res && res.ok) {
+              clearLocalSession();
+              resetSignUpForm();
+              resetSignInForm();
+              showToast(
+                (res && res.message) ||
+                  "Akun berhasil dibuat. Silakan masuk ke portal.",
+                "success",
+              );
+              navigateTo("signin");
+            } else {
+              showToast((res && res.error) || "Registrasi gagal.", "error");
+            }
+          })
+          .catch(function (err) {
+            setButtonLoading(btn, false, "Daftar Akun");
+            showToast("Gagal mendaftar: " + err.message, "error");
+          });
+      });
+
+      $("app-search-input").addEventListener("input", function (e) {
+        state.searchQuery = e.target.value || "";
+        renderBeranda();
+      });
+
+      // Keyboard shortcuts matching home.html: "/" focuses search, "Escape" closes modals
+      document.addEventListener("keydown", function (e) {
+        var searchInput = $("app-search-input");
+        var tag = document.activeElement ? document.activeElement.tagName : "";
+        if (
+          e.key === "/" &&
+          state.activeView === "beranda" &&
+          tag !== "INPUT" &&
+          tag !== "TEXTAREA" &&
+          tag !== "SELECT"
+        ) {
+          e.preventDefault();
+          if (searchInput) searchInput.focus();
+        }
+        if (e.key === "Escape") {
+          var addModal = $("add-app-modal");
+          if (addModal && !addModal.hidden) closeAddAppModal();
+          var confirmModal = $("orion-modal");
+          if (confirmModal && !confirmModal.hidden) confirmModal.hidden = true;
+        }
+      });
+
+      $("btn-reset-filters").addEventListener("click", function () {
+        state.searchQuery = "";
+        state.selectedCategory = "all";
+        $("app-search-input").value = "";
+        renderBeranda();
+      });
+
+      $("btn-refresh-apps").addEventListener("click", function () {
+        showToast("Memuat ulang daftar aplikasi...", "info");
+        callGas("apiGetApps", state.token, true)
+          .then(function (res) {
+            if (res && res.ok) {
+              state.apps = res.apps || [];
+              saveLocalCache();
+              renderBeranda();
+              showToast("Daftar aplikasi diperbarui.", "success");
+            }
+          })
+          .catch(function (err) {
+            showToast("Gagal memuat ulang: " + err.message, "error");
+          });
+      });
+
+      $("btn-view-grid").addEventListener("click", function () {
+        state.layout = "grid";
+        applyLayoutButtons();
+      });
+      $("btn-view-list").addEventListener("click", function () {
+        state.layout = "list";
+        applyLayoutButtons();
+      });
+
+      // Add App Modal triggers
+      var openModalBtn = $("open-add-app-btn");
+      var closeModalBtn = $("close-add-app-btn");
+      var cancelModalBtn = $("cancel-add-app-btn");
+      var addModal = $("add-app-modal");
+
+      if (openModalBtn) openModalBtn.addEventListener("click", openAddAppModal);
+      if (closeModalBtn)
+        closeModalBtn.addEventListener("click", closeAddAppModal);
+      if (cancelModalBtn)
+        cancelModalBtn.addEventListener("click", closeAddAppModal);
+      if (addModal) {
+        addModal.addEventListener("click", function (e) {
+          if (e.target === addModal) closeAddAppModal();
+        });
+      }
+
+      $("btn-header-logout").addEventListener("click", function () {
+        showModal({
+          title: "Keluar dari Portal?",
+          message: "Sesi aktif pada perangkat ini akan diakhiri.",
+          confirmText: "Keluar",
+          danger: true,
+          onConfirm: function () {
+            var tok = state.token;
+            clearLocalSession();
+            resetSignInForm();
+            navigateTo("signin");
+            callGas("apiLogout", tok).catch(function () {});
+            showToast("Anda telah keluar dari portal.", "success");
+          },
+        });
+      });
+
+      $("form-profile").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var btn = $("btn-save-profile");
+        setButtonLoading(btn, true);
+        callGas("apiUpdateProfile", state.token, {
+          fullName: $("prof-name").value.trim(),
+          division: $("prof-division").value,
+          phone: $("prof-phone").value.trim(),
+          defaultLayout: $("prof-layout").value,
+          timezone: $("prof-timezone").value,
+          openNewTab: $("prof-newtab").checked,
+          notifications: $("prof-notif").checked,
+        })
+          .then(function (res) {
+            setButtonLoading(btn, false, "Simpan Perubahan");
+            if (res && res.ok) {
+              state.user = res.user;
+              if (Array.isArray(res.apps)) state.apps = res.apps;
+              state.selectedCategory = "all";
+              saveLocalCache();
+              syncHeaderAndProfile();
+              showToast("Profil dan preferensi berhasil disimpan.", "success");
+            } else {
+              showToast(
+                (res && res.error) || "Gagal menyimpan profil.",
+                "error",
+              );
+            }
+          })
+          .catch(function (err) {
+            setButtonLoading(btn, false, "Simpan Perubahan");
+            showToast("Error: " + err.message, "error");
+          });
+      });
+
+      $("form-change-password").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var btn = $("btn-change-pw");
+        setButtonLoading(btn, true);
+        callGas("apiChangePassword", state.token, {
+          currentPassword: $("pw-current").value,
+          newPassword: $("pw-new").value,
+          confirmPassword: $("pw-confirm").value,
+        })
+          .then(function (res) {
+            setButtonLoading(btn, false, "Perbarui Kata Sandi");
+            if (res && res.ok) {
+              $("form-change-password").reset();
+              showToast("Kata sandi berhasil diperbarui.", "success");
+            } else {
+              showToast(
+                (res && res.error) || "Gagal mengubah kata sandi.",
+                "error",
+              );
+            }
+          })
+          .catch(function (err) {
+            setButtonLoading(btn, false, "Perbarui Kata Sandi");
+            showToast("Error: " + err.message, "error");
+          });
+      });
+
+      $("btn-logout-all").addEventListener("click", function () {
+        showModal({
+          title: "Keluar Semua Sesi?",
+          message:
+            "Semua perangkat yang sedang login menggunakan akun Anda akan dikeluarkan.",
+          confirmText: "Keluar Semua",
+          danger: true,
+          onConfirm: function () {
+            var tok = state.token;
+            callGas("apiLogoutAll", tok)
+              .then(function () {
+                clearLocalSession();
+                resetSignInForm();
+                navigateTo("signin");
+                showToast("Seluruh sesi aktif telah diakhiri.", "success");
+              })
+              .catch(function (err) {
+                showToast("Error: " + err.message, "error");
+              });
+          },
+        });
+      });
+
+      document.querySelectorAll(".icon-pick-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var icon = btn.getAttribute("data-icon-pick");
+          $("add-icon-value").value = icon;
+          document.querySelectorAll(".icon-pick-btn").forEach(function (other) {
+            var active = other === btn;
+            other.setAttribute("aria-checked", active ? "true" : "false");
+            other.className =
+              "icon-pick-btn w-11 h-11 rounded-md flex items-center justify-center transition-colors duration-state-change " +
+              (active
+                ? "bg-soft-mint-tint border-2 border-primary text-primary"
+                : "bg-surface-muted border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary hover:bg-soft-mint-tint");
+          });
+        });
+      });
+
+      $("form-add-link").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var title = $("add-title").value.trim();
+        var url = $("add-url").value.trim();
+        var description = $("add-desc").value.trim();
+        if (!title || !url || !description) {
+          showToast("Lengkapi nama, URL, dan deskripsi aplikasi.", "warning");
+          return;
+        }
+        var btn = $("btn-add-link-submit");
+        setButtonLoading(btn, true);
+        callGas("apiAddApp", state.token, {
+          title: title,
+          category: $("add-category").value,
+          url: url,
+          icon: $("add-icon-value").value,
+          description: description,
+          openNewTab: $("add-newtab").checked,
+        })
+          .then(function (res) {
+            setButtonLoading(btn, false, "Simpan Aplikasi");
+            if (res && res.ok) {
+              state.apps = res.apps || [];
+              saveLocalCache();
+              closeAddAppModal();
+              renderBeranda();
+              showToast(
+                'Link "' + title + '" berhasil ditambahkan.',
+                "success",
+              );
+            } else {
+              showToast(
+                (res && res.error) || "Gagal menambahkan link.",
+                "error",
+              );
+            }
+          })
+          .catch(function (err) {
+            setButtonLoading(btn, false, "Simpan Aplikasi");
+            showToast("Error: " + err.message, "error");
+          });
+      });
+    }
+
+    function boot() {
+      hydrateLogos();
+      bindEvents();
+
+      var savedToken = "";
+      try {
+        // Sesi standar disimpan di sessionStorage (hilang saat tab ditutup)
+        var sessToken = sessionStorage.getItem(STORAGE_TOKEN) || "";
+        // Token localStorage hanya valid jika user memang mencentang "Ingat perangkat"
+        var hasRememberFlag = localStorage.getItem(STORAGE_REMEMBER) === "1";
+        var localToken = hasRememberFlag
+          ? localStorage.getItem(STORAGE_TOKEN) || ""
+          : "";
+        if (!hasRememberFlag && localStorage.getItem(STORAGE_TOKEN)) {
+          clearStorageArea(localStorage);
+        }
+
+        var activeStore = null;
+        if (sessToken) {
+          savedToken = sessToken;
+          state.rememberDevice = false;
+          activeStore = sessionStorage;
+        } else if (localToken) {
+          savedToken = localToken;
+          state.rememberDevice = true;
+          activeStore = localStorage;
+        }
+
+        if (activeStore) {
+          var cachedUser = activeStore.getItem(STORAGE_USER);
+          var cachedApps = activeStore.getItem(STORAGE_APPS);
+          if (cachedUser) state.user = JSON.parse(cachedUser);
+          if (cachedApps) state.apps = JSON.parse(cachedApps);
+        }
+      } catch (e) {}
+
+      var splash = $("app-boot-splash");
+
+      if (!savedToken) {
+        splash.hidden = true;
+        var target =
+          window.ORION_INITIAL_VIEW === "signup" ? "signup" : "signin";
+        navigateTo(target);
+        return;
+      }
+
+      state.token = savedToken;
+      if (state.user) {
+        splash.hidden = true;
+        navigateTo(window.ORION_INITIAL_VIEW || "beranda");
+      }
+
+      callGas("apiValidateSession", savedToken)
+        .then(function (res) {
+          splash.hidden = true;
+          if (res && res.ok) {
+            state.user = res.user;
+            state.apps = res.apps || [];
+            saveLocalCache();
+            navigateTo(
+              state.activeView === "signin" || state.activeView === "signup"
+                ? "beranda"
+                : state.activeView,
+            );
+          } else {
+            clearLocalSession();
+            navigateTo("signin");
+            if (res && res.error) showToast(res.error, "warning");
+          }
+        })
+        .catch(function () {
+          splash.hidden = true;
+          if (!state.user) {
+            clearLocalSession();
+            navigateTo("signin");
+          }
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", boot);
+  })();
+</script>
